@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeakSmart | AI Pronunciation Assistant</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-elements">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <header class="app-header">
+        <div class="logo">
+            <i class="fa-solid fa-microphone-lines"></i>
+            <span>SpeakSmart</span>
+        </div>
+        <button id="settingsBtn" class="icon-btn" aria-label="Settings">
+            <i class="fa-solid fa-gear"></i>
+        </button>
+    </header>
+
+    <main class="container">
+        <div class="hero-section">
+            <h1>Perfect Your Pronunciation</h1>
+            <p>AI-powered language learning assistant. Listen, speak, and improve.</p>
+        </div>
+
+        <div class="app-card">
+            <div class="input-section">
+                <label for="textInput">What do you want to say?</label>
+                <textarea id="textInput" placeholder="Type or paste a sentence here... e.g. 'The quick brown fox jumps over the lazy dog.'"></textarea>
+                <div class="controls">
+                    <button id="listenBtn" class="primary-btn">
+                        <i class="fa-solid fa-volume-high"></i> Listen
+                    </button>
+                    <button id="practiceBtn" class="secondary-btn">
+                        <i class="fa-solid fa-microphone"></i> Practice
+                    </button>
+                </div>
+                <!-- Hidden audio player for TTS -->
+                <audio id="ttsAudio" style="display: none;"></audio>
+            </div>
+
+            <div id="feedbackSection" class="feedback-section hidden">
+                <h3>Analysis Results</h3>
+                
+                <div class="score-card">
+                    <div class="score-ring">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                            d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle" id="scoreCircle"
+                            stroke-dasharray="0, 100"
+                            d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                        </svg>
+                        <div class="score-text">
+                            <span id="scoreValue">0</span>%
+                        </div>
+                    </div>
+                    <div class="score-details">
+                        <h4 id="scoreTitle">Great start!</h4>
+                        <p id="scoreMessage">Let's review your pronunciation.</p>
+                    </div>
+                </div>
+
+                <div class="comparison-box">
+                    <div class="box target-box">
+                        <span class="label">Target Text</span>
+                        <p id="targetTextDisplay"></p>
+                    </div>
+                    <div class="box user-box">
+                        <span class="label">What we heard</span>
+                        <p id="userTextDisplay"></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="loadingOverlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p id="loadingText">Processing...</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>API Settings</h2>
+                <button id="closeSettingsBtn" class="close-btn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p class="modal-desc">Configure your IBM Watson Text-to-Speech settings.</p>
+                <div class="form-group">
+                    <label for="apiKey">API Key</label>
+                    <input type="password" id="apiKey" value="Hzllz3XRmm7YqohreERzLjh3QzwaVeqAoLaAO_ka2gzg">
+                </div>
+                <div class="form-group">
+                    <label for="apiUrl">Service URL (Endpoint)</label>
+                    <input type="text" id="apiUrl" value="https://api.au-syd.text-to-speech.watson.cloud.ibm.com/instances/0661c0bd-e6e7-462e-9de9-b0abe0bf4bbf" placeholder="e.g. https://api.us-south.text-to-speech.watson.cloud.ibm.com">
+                    <small>Default is US-South. Change if your service is in another region.</small>
+                </div>
+                <div class="form-group">
+                    <label for="voiceSelect">Voice</label>
+                    <select id="voiceSelect">
+                        <option value="en-US_MichaelExpressive">English (US) - Michael (Expressive)</option>
+                        <option value="en-US_AllisonExpressive">English (US) - Allison (Expressive)</option>
+                        <option value="en-GB_CharlotteV3Voice">English (GB) - Charlotte</option>
+                        <option value="en-GB_JamesV3Voice">English (GB) - James</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="saveSettingsBtn" class="primary-btn">Save Settings</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
